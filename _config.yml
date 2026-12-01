@@ -1,0 +1,30 @@
+title: "AhmetCE — Notlar ve Rehberler"
+description: "Teknik rehberler, kurulum notları, web araçları ve pratik çözümler."
+url: "https://ahmetce33.github.io"
+baseurl: ""
+lang: tr
+timezone: Europe/Istanbul
+
+permalink: /:title/
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+    values:
+      layout: "default"

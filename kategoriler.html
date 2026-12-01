@@ -1,0 +1,25 @@
+---
+layout: default
+title: Kategoriler
+permalink: /kategoriler/
+---
+<section class="hero">
+  <h1>Kategoriler</h1>
+  <p>Tüm rehber ve yazıların konulara göre dağılımı.</p>
+</section>
+
+{% for category in site.categories %}
+  <div style="margin-bottom: 28px;">
+    <h2 style="font-family:'Outfit',sans-serif; margin-bottom:10px;">
+      {{ category | first }} <small style="color:var(--text-muted); font-size:0.85rem;">({{ category | last | size }})</small>
+    </h2>
+    <ul style="padding-left:20px; margin:0;">
+      {% for post in category.last %}
+        <li style="margin-bottom:6px;">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <span style="color:var(--text-muted); font-size:0.85rem;">— {{ post.date | date: "%d.%m.%Y" }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endfor %}
